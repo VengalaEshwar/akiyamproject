@@ -17,6 +17,18 @@ const defaultVariants: Variants = {
   visible: { opacity: 1, y: 0 },
 };
 
+const slideInFromLeft: Variants = {
+  hidden: { opacity: 0, x: -50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const slideInFromRight: Variants = {
+  hidden: { opacity: 0, x: 50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+export { defaultVariants, slideInFromLeft, slideInFromRight };
+
 export function MotionWrapper({ 
   children, 
   className, 

@@ -4,7 +4,7 @@ import { services } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import type { Metadata } from 'next';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
 
 type Props = {
   params: { slug: string };
@@ -67,11 +67,11 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-12 gap-12">
-            <MotionWrapper className="md:col-span-8">
+            <MotionWrapper className="md:col-span-8" variants={slideInFromLeft}>
               <h2 className="text-3xl font-headline font-bold mb-4">About our {service.title} Service</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">{service.longDescription}</p>
             </MotionWrapper>
-            <MotionWrapper className="md:col-span-4" delay={0.2}>
+            <MotionWrapper className="md:col-span-4" delay={0.2} variants={slideInFromRight}>
               <Card className="bg-card sticky top-24">
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl">Key Benefits</CardTitle>

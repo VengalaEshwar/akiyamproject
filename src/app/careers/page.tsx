@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/accordion"
 import { ApplicationForm } from '@/components/application-form';
 import { MapPin, Clock, Briefcase } from 'lucide-react';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'Careers | Akiyam Solutions',
@@ -26,7 +26,7 @@ export default function CareersPage() {
       </MotionWrapper>
 
       <div className="grid md:grid-cols-12 gap-12">
-        <MotionWrapper className="md:col-span-7">
+        <MotionWrapper className="md:col-span-7" variants={slideInFromLeft}>
           <h2 className="text-3xl font-headline font-bold mb-6">Open Positions</h2>
           {jobs.length > 0 ? (
             <Accordion type="single" collapsible className="w-full">
@@ -60,7 +60,7 @@ export default function CareersPage() {
             </div>
           )}
         </MotionWrapper>
-        <MotionWrapper className="md:col-span-5" delay={0.2}>
+        <MotionWrapper className="md:col-span-5" delay={0.2} variants={slideInFromRight}>
            <div className="sticky top-24">
              <h2 className="text-3xl font-headline font-bold mb-6">Apply Now</h2>
              <div className="bg-card p-8 rounded-lg border">

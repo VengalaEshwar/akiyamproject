@@ -1,6 +1,6 @@
 import { ContactForm } from '@/components/contact-form';
 import { Mail, Phone, MapPin, Twitter, Linkedin, Github } from 'lucide-react';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'Contact Us | Akiyam Solutions',
@@ -21,7 +21,7 @@ export default function ContactPage() {
 
       <MotionWrapper>
         <div className="grid md:grid-cols-12 gap-12 bg-card p-8 md:p-12 rounded-lg border">
-          <div className="md:col-span-5 space-y-8">
+          <MotionWrapper className="md:col-span-5 space-y-8" variants={slideInFromLeft}>
             <div>
               <h2 className="text-2xl font-headline font-bold mb-4">Contact Information</h2>
               <p className="text-muted-foreground mb-6">Fill out the form, or reach out to us using the details below. We look forward to connecting with you.</p>
@@ -48,10 +48,10 @@ export default function ContactPage() {
                 <a href="#" aria-label="GitHub"><Github className={glowingIconHover}/></a>
               </div>
             </div>
-          </div>
-          <div className="md:col-span-7">
+          </MotionWrapper>
+          <MotionWrapper className="md:col-span-7" variants={slideInFromRight} delay={0.2}>
             <ContactForm />
-          </div>
+          </MotionWrapper>
         </div>
       </MotionWrapper>
     </div>

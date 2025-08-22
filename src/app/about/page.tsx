@@ -3,7 +3,7 @@ import { team } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Target, Eye, Rocket } from 'lucide-react';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'About Us | Akiyam Solutions',
@@ -29,7 +29,7 @@ export default function AboutPage() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <MotionWrapper className="space-y-8">
+            <MotionWrapper className="space-y-8" variants={slideInFromLeft}>
               <div className="flex gap-6 items-start">
                 <div className="p-3 bg-primary/10 rounded-full">
                   <Target className="h-8 w-8 text-primary" />
@@ -53,7 +53,7 @@ export default function AboutPage() {
                 </div>
               </div>
             </MotionWrapper>
-            <MotionWrapper delay={0.2}>
+            <MotionWrapper delay={0.2} variants={slideInFromRight}>
               <Image
                 src="https://placehold.co/600x600.png"
                 alt="Abstract representation of vision"

@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { services } from '@/lib/data';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
 
 export default function Home() {
   return (
@@ -88,7 +88,7 @@ export default function Home() {
 
         <section className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-            <MotionWrapper>
+            <MotionWrapper variants={slideInFromLeft}>
               <Image
                 src="https://placehold.co/600x400.png"
                 alt="Our team collaborating"
@@ -98,7 +98,7 @@ export default function Home() {
                 className="rounded-lg shadow-lg"
               />
             </MotionWrapper>
-            <MotionWrapper>
+            <MotionWrapper variants={slideInFromRight}>
               <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">
                 Why Akiyam Solutions?
               </h2>
