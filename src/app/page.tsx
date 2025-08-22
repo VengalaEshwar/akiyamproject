@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow">
-        <section className="relative h-[80vh] min-h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+        <section className="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
           <div className="absolute inset-0 z-0">
             <video
               src="/home.mp4"
