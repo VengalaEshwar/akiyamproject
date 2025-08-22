@@ -56,8 +56,8 @@ export default function AboutPage() {
             <MotionWrapper delay={0.2} variants={slideInFromRight}>
               <Image
                 src="https://placehold.co/600x600.png"
-                alt="Abstract representation of vision"
-                data-ai-hint="futuristic tech"
+                alt="Team working on a game"
+                data-ai-hint="game design"
                 width={600}
                 height={600}
                 className="rounded-lg shadow-lg"

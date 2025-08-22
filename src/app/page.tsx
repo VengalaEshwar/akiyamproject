@@ -10,15 +10,15 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow">
-        <section className="relative h-[80vh] min-h-[500px] flex items-center justify-center text-center text-white">
-          <div className="absolute inset-0">
-            <Image
-              src="https://placehold.co/1920x1080.png"
-              alt="Futuristic background"
-              data-ai-hint="futuristic abstract"
-              fill
-              className="object-cover"
-              priority
+        <section className="relative h-[80vh] min-h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <video
+              src="https://www.w3schools.com/html/mov_bbb.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-black/60"></div>
           </div>
@@ -91,8 +91,8 @@ export default function Home() {
             <MotionWrapper variants={slideInFromLeft}>
               <Image
                 src="https://placehold.co/600x400.png"
-                alt="Our team collaborating"
-                data-ai-hint="team collaboration"
+                alt="Our team collaborating on a game"
+                data-ai-hint="game developers meeting"
                 width={600}
                 height={400}
                 className="rounded-lg shadow-lg"
