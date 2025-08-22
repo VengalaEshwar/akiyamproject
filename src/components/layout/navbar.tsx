@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Gamepad2, Cpu, Bot, LayoutGrid } from 'lucide-react';
+import { Menu, X, Gamepad2, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -91,7 +91,8 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      // Show navbar only when scrolled more than 50px
+      setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -105,7 +106,9 @@ export function Navbar() {
     <header
       className={cn(
         'sticky top-0 z-50 w-full transition-all duration-300',
-        isScrolled ? 'bg-background/80 backdrop-blur-sm border-b border-border' : 'bg-transparent'
+        isScrolled
+          ? 'bg-background/80 backdrop-blur-sm border-b border-border'
+          : 'bg-transparent border-b border-transparent'
       )}
     >
       <div className="container mx-auto px-4">

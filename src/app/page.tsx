@@ -13,7 +13,7 @@ export default function Home() {
         <section className="relative h-[80vh] min-h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
           <div className="absolute inset-0 z-0">
             <video
-              src="https://www.w3schools.com/html/mov_bbb.mp4"
+              src="/home.mp4"
               autoPlay
               loop
               muted
