@@ -91,10 +91,10 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show navbar only when scrolled more than 50px
       setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Set initial state
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
