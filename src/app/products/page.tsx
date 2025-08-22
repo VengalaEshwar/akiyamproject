@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { products } from '@/lib/data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { MotionWrapper } from '@/components/motion-wrapper';
+import { MotionWrapper, slideInFromLeft, slideInFromRight } from '@/components/motion-wrapper';
+import { cn } from '@/lib/utils';
+
 
 export const metadata = {
   title: 'Our Products | Akiyam Solutions',
@@ -14,39 +15,46 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <div className="container mx-auto px-4 py-16 md:py-24">
-      <MotionWrapper className="text-center mb-12">
+      <MotionWrapper className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Our Products</h1>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
           A showcase of our passion for innovation and our commitment to quality. Each product is a testament to our team's creativity and technical expertise.
         </p>
       </MotionWrapper>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="space-y-20">
         {products.map((product, index) => (
-          <MotionWrapper key={product.name} delay={index * 0.1}>
-            <Card className="h-full flex flex-col group overflow-hidden bg-card border-border hover:border-primary transition-all duration-300">
-              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  data-ai-hint={product.dataAiHint}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+           <div
+            key={product.slug}
+            className="grid md:grid-cols-2 gap-12 items-center"
+          >
+            <MotionWrapper 
+              variants={index % 2 === 0 ? slideInFromLeft : slideInFromRight}
+              className={cn(index % 2 !== 0 && 'md:order-last')}
+            >
+              <Image
+                src={product.image}
+                alt={product.name}
+                data-ai-hint={product.dataAiHint}
+                width={600}
+                height={400}
+                className="rounded-lg shadow-2xl object-cover w-full h-full"
+              />
+            </MotionWrapper>
+            <MotionWrapper variants={index % 2 === 0 ? slideInFromRight : slideInFromLeft}>
+              <div className="p-2">
+                <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">{product.name}</h2>
+                <p className="text-lg text-muted-foreground mb-6">
+                  {product.description}
+                </p>
+                <Button asChild size="lg">
+                  <Link href={`/products/${product.slug}`}>
+                    View Product <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
               </div>
-              <CardHeader>
-                <CardTitle className="font-headline text-2xl">{product.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col flex-grow">
-                <p className="text-muted-foreground mb-6 flex-grow">{product.description}</p>
-                 <Button asChild variant="outline" className="mt-auto w-fit">
-                    <Link href="/contact">
-                      Request a Demo <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-              </CardContent>
-            </Card>
-          </MotionWrapper>
+            </MotionWrapper>
+          </div>
         ))}
       </div>
     </div>

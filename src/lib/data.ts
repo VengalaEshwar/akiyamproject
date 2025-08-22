@@ -62,12 +62,12 @@ export const services: Service[] = [
 ];
 
 export const products: Product[] = [
-    { name: 'Project Nebula', description: 'An open-world space exploration RPG with a dynamic, player-driven economy.', image: 'https://placehold.co/600x400.png', dataAiHint: 'space galaxy' },
-    { name: 'SimuTrain VR', description: 'A versatile VR platform for high-risk industrial and emergency response training.', image: 'https://placehold.co/600x400.png', dataAiHint: 'virtual reality' },
-    { name: 'Cognito AI Engine', description: 'A plug-and-play AI toolkit for creating intelligent, adaptive NPCs in Unity.', image: 'https://placehold.co/600x400.png', dataAiHint: 'ai brain' },
-    { name: 'Chrono Rift', description: 'A fast-paced, competitive multiplayer arena shooter with time-bending mechanics.', image: 'https://placehold.co/600x400.png', dataAiHint: 'sci-fi battle' },
-    { name: 'MedSim Labs', description: 'A suite of realistic surgical simulation modules for medical students.', image: 'https://placehold.co/600x400.png', dataAiHint: 'medical technology' },
-    { name: 'Echoes of Valor', description: 'A narrative-driven historical strategy game set in the ancient world.', image: 'https://placehold.co/600x400.png', dataAiHint: 'ancient battle' },
+    { name: 'Project Nebula', slug: 'project-nebula', description: 'An open-world space exploration RPG with a dynamic, player-driven economy.', image: 'https://placehold.co/600x400.png', dataAiHint: 'space galaxy' },
+    { name: 'SimuTrain VR', slug: 'simutrain-vr', description: 'A versatile VR platform for high-risk industrial and emergency response training.', image: 'https://placehold.co/600x400.png', dataAiHint: 'virtual reality' },
+    { name: 'Cognito AI Engine', slug: 'cognito-ai-engine', description: 'A plug-and-play AI toolkit for creating intelligent, adaptive NPCs in Unity.', image: 'https://placehold.co/600x400.png', dataAiHint: 'ai brain' },
+    { name: 'Chrono Rift', slug: 'chrono-rift', description: 'A fast-paced, competitive multiplayer arena shooter with time-bending mechanics.', image: 'https://placehold.co/600x400.png', dataAiHint: 'sci-fi battle' },
+    { name: 'MedSim Labs', slug: 'medsim-labs', description: 'A suite of realistic surgical simulation modules for medical students.', image: 'https://placehold.co/600x400.png', dataAiHint: 'medical technology' },
+    { name: 'Echoes of Valor', slug: 'echoes-of-valor', description: 'A narrative-driven historical strategy game set in the ancient world.', image: 'https://placehold.co/600x400.png', dataAiHint: 'ancient battle' },
 ];
 
 export const team: TeamMember[] = [

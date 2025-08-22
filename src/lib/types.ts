@@ -14,6 +14,7 @@ export type Service = {
 
 export type Product = {
   name: string;
+  slug: string;
   description: string;
   image: string;
   dataAiHint: string;
