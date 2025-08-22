@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Gamepad2, Cpu, Bot } from 'lucide-react';
+import { Menu, X, Gamepad2, Cpu, Bot, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -20,11 +21,18 @@ const navLinks = [
   {
     href: '/services',
     label: 'Services',
-    dropdown: services.map(service => ({
+    dropdown: [
+      {
+        href: '/services',
+        label: 'All Services',
+        icon: LayoutGrid
+      },
+      ...services.map(service => ({
         href: `/services/${service.slug}`,
         label: service.title,
         icon: service.icon
-    }))
+      }))
+    ]
   },
   { href: '/products', label: 'Products' },
   { href: '/about', label: 'About Us' },
@@ -52,13 +60,16 @@ const NavLink = ({ href, label, dropdown, closeSheet }: { href: string; label: s
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56">
-          {dropdown.map((item) => (
-            <DropdownMenuItem key={item.href} asChild>
-              <Link href={item.href} className="flex items-center gap-2 group">
-                <item.icon className={cn("h-4 w-4 text-muted-foreground", glowingIconHover)} />
-                <span className="group-hover:text-primary transition-colors">{item.label}</span>
-              </Link>
-            </DropdownMenuItem>
+          {dropdown.map((item, index) => (
+             <React.Fragment key={item.href}>
+              {item.label === "All Services" && <DropdownMenuSeparator className="my-1" />}
+              <DropdownMenuItem asChild>
+                <Link href={item.href} className="flex items-center gap-2 group">
+                  <item.icon className={cn("h-4 w-4 text-muted-foreground", glowingIconHover)} />
+                  <span className="group-hover:text-primary transition-colors">{item.label}</span>
+                </Link>
+              </DropdownMenuItem>
+             </React.Fragment>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
