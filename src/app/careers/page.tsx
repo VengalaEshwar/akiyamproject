@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/accordion"
 import { ApplicationForm } from '@/components/application-form';
 import { MapPin, Clock, Briefcase } from 'lucide-react';
+import { MotionWrapper } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'Careers | Akiyam Solutions',
@@ -17,15 +18,15 @@ export const metadata = {
 export default function CareersPage() {
   return (
     <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="text-center mb-12 animate-fade-in-up">
+      <MotionWrapper className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Join Our Team</h1>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
           We're looking for passionate, creative, and driven individuals to help us build the future of digital interaction. If you're ready to take on new challenges and make an impact, explore our open positions.
         </p>
-      </div>
+      </MotionWrapper>
 
       <div className="grid md:grid-cols-12 gap-12">
-        <div className="md:col-span-7">
+        <MotionWrapper className="md:col-span-7">
           <h2 className="text-3xl font-headline font-bold mb-6">Open Positions</h2>
           {jobs.length > 0 ? (
             <Accordion type="single" collapsible className="w-full">
@@ -58,15 +59,15 @@ export default function CareersPage() {
               <p className="text-muted-foreground mt-2">Check back soon for new opportunities!</p>
             </div>
           )}
-        </div>
-        <div className="md:col-span-5">
+        </MotionWrapper>
+        <MotionWrapper className="md:col-span-5" delay={0.2}>
            <div className="sticky top-24">
              <h2 className="text-3xl font-headline font-bold mb-6">Apply Now</h2>
              <div className="bg-card p-8 rounded-lg border">
                 <ApplicationForm />
              </div>
            </div>
-        </div>
+        </MotionWrapper>
       </div>
     </div>
   );

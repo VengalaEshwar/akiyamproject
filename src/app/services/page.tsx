@@ -3,6 +3,7 @@ import { services } from '@/lib/data';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { MotionWrapper } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'Our Services | Akiyam Solutions',
@@ -12,16 +13,16 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="text-center mb-12 animate-fade-in-up">
+      <MotionWrapper className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Our Services</h1>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
           We deliver excellence and innovation across a spectrum of digital frontiers. Discover how our expertise can bring your vision to life.
         </p>
-      </div>
+      </MotionWrapper>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {services.map((service, index) => (
-          <div key={service.slug} className="animate-fade-in-up" style={{ animationDelay: `${index * 150}ms` }}>
+          <MotionWrapper key={service.slug} delay={index * 0.1}>
             <Card className="h-full flex flex-col bg-card border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2">
               <CardHeader className="flex flex-col items-center text-center">
                 <div className="p-4 bg-primary/10 rounded-full mb-4">
@@ -38,7 +39,7 @@ export default function ServicesPage() {
                 </Button>
               </CardContent>
             </Card>
-          </div>
+          </MotionWrapper>
         ))}
       </div>
     </div>

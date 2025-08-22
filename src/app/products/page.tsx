@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { MotionWrapper } from '@/components/motion-wrapper';
 
 export const metadata = {
   title: 'Our Products | Akiyam Solutions',
@@ -13,16 +14,16 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="text-center mb-12 animate-fade-in-up">
+      <MotionWrapper className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Our Products</h1>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
           A showcase of our passion for innovation and our commitment to quality. Each product is a testament to our team's creativity and technical expertise.
         </p>
-      </div>
+      </MotionWrapper>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {products.map((product, index) => (
-          <div key={product.name} className="animate-fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
+          <MotionWrapper key={product.name} delay={index * 0.1}>
             <Card className="h-full flex flex-col group overflow-hidden bg-card border-border hover:border-primary transition-all duration-300">
               <div className="relative h-48 w-full overflow-hidden">
                 <Image
@@ -45,7 +46,7 @@ export default function ProductsPage() {
                   </Button>
               </CardContent>
             </Card>
-          </div>
+          </MotionWrapper>
         ))}
       </div>
     </div>

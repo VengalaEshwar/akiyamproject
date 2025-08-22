@@ -1,9 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Gamepad2, Bot, Cpu } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { services } from '@/lib/data';
+import { MotionWrapper } from '@/components/motion-wrapper';
 
 export default function Home() {
   return (
@@ -21,7 +22,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-black/60"></div>
           </div>
-          <div className="relative z-10 p-4 animate-fade-in-up">
+          <MotionWrapper className="relative z-10 p-4">
             <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tighter">
               Crafting Digital Realities
             </h1>
@@ -40,12 +41,12 @@ export default function Home() {
                 <Link href="/contact">Contact Us</Link>
               </Button>
             </div>
-          </div>
+          </MotionWrapper>
         </section>
 
         <section id="services" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
+            <MotionWrapper className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">
                 Our Expertise
               </h2>
@@ -53,32 +54,33 @@ export default function Home() {
                 We turn complex challenges into digital masterpieces across
                 various domains.
               </p>
-            </div>
+            </MotionWrapper>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {services.map((service) => (
-                <Card
-                  key={service.slug}
-                  className="bg-card border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2"
-                >
-                  <CardHeader className="flex flex-col items-center text-center">
-                    <div className="p-4 bg-primary/10 rounded-full mb-4">
-                      <service.icon className="h-10 w-10 text-primary" />
-                    </div>
-                    <CardTitle className="font-headline text-2xl">
-                      {service.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-6">
-                      {service.description}
-                    </p>
-                    <Button asChild variant="outline">
-                      <Link href={`/services/${service.slug}`}>
-                        Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+              {services.map((service, index) => (
+                <MotionWrapper key={service.slug} delay={index * 0.1}>
+                  <Card
+                    className="bg-card border-border hover:border-primary transition-all duration-300 transform hover:-translate-y-2 h-full"
+                  >
+                    <CardHeader className="flex flex-col items-center text-center">
+                      <div className="p-4 bg-primary/10 rounded-full mb-4">
+                        <service.icon className="h-10 w-10 text-primary" />
+                      </div>
+                      <CardTitle className="font-headline text-2xl">
+                        {service.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center">
+                      <p className="text-muted-foreground mb-6">
+                        {service.description}
+                      </p>
+                      <Button asChild variant="outline">
+                        <Link href={`/services/${service.slug}`}>
+                          Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </MotionWrapper>
               ))}
             </div>
           </div>
@@ -86,7 +88,7 @@ export default function Home() {
 
         <section className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-            <div className="animate-fade-in">
+            <MotionWrapper>
               <Image
                 src="https://placehold.co/600x400.png"
                 alt="Our team collaborating"
@@ -95,8 +97,8 @@ export default function Home() {
                 height={400}
                 className="rounded-lg shadow-lg"
               />
-            </div>
-            <div className="animate-fade-in-up">
+            </MotionWrapper>
+            <MotionWrapper>
               <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">
                 Why Akiyam Solutions?
               </h2>
@@ -112,7 +114,7 @@ export default function Home() {
                   About Us <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-            </div>
+            </MotionWrapper>
           </div>
         </section>
       </main>

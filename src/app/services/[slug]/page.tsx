@@ -4,6 +4,7 @@ import { services } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import type { Metadata } from 'next';
+import { MotionWrapper } from '@/components/motion-wrapper';
 
 type Props = {
   params: { slug: string };
@@ -53,31 +54,31 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
-        <div className="relative z-10 p-4 text-center animate-fade-in-up">
+        <MotionWrapper className="relative z-10 p-4 text-center">
           <service.icon className="h-16 w-16 text-primary mx-auto mb-4" />
           <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4 tracking-tight">{service.title}</h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto text-gray-300">
             {service.description}
           </p>
-        </div>
+        </MotionWrapper>
       </section>
 
       {/* Main Content */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-12 gap-12">
-            <div className="md:col-span-8">
+            <MotionWrapper className="md:col-span-8">
               <h2 className="text-3xl font-headline font-bold mb-4">About our {service.title} Service</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">{service.longDescription}</p>
-            </div>
-            <div className="md:col-span-4">
+            </MotionWrapper>
+            <MotionWrapper className="md:col-span-4" delay={0.2}>
               <Card className="bg-card sticky top-24">
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl">Key Benefits</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-4">
-                    {service.benefits.map((benefit) => (
+                    {service.benefits.map((benefit, index) => (
                       <li key={benefit.title} className="flex items-start gap-3">
                         <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                         <div>
@@ -89,7 +90,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                   </ul>
                 </CardContent>
               </Card>
-            </div>
+            </MotionWrapper>
           </div>
         </div>
       </section>
@@ -97,15 +98,15 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
       {/* Use Cases Section */}
       <section className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
+              <MotionWrapper className="text-center mb-12">
                   <h2 className="text-3xl md:text-4xl font-headline font-bold">Use Cases</h2>
                   <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
                       See how our {service.title} services are applied in real-world scenarios.
                   </p>
-              </div>
+              </MotionWrapper>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {service.useCases.map((useCase, index) => (
-                      <div key={useCase.title} className="animate-fade-in-up" style={{ animationDelay: `${index * 150}ms` }}>
+                      <MotionWrapper key={useCase.title} delay={index * 0.1}>
                           <Card className="text-center h-full border-transparent hover:border-primary bg-background transition-colors duration-300">
                               <CardHeader>
                                   <div className="mx-auto w-fit p-4 bg-primary/10 rounded-full mb-4">
@@ -117,7 +118,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                                   <p className="text-muted-foreground">{useCase.description}</p>
                               </CardContent>
                           </Card>
-                      </div>
+                      </MotionWrapper>
                   ))}
               </div>
           </div>
