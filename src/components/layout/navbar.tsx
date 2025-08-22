@@ -13,17 +13,18 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { services } from '@/lib/data';
 
 const navLinks = [
   { href: '/', label: 'Home' },
   {
     href: '/services',
     label: 'Services',
-    dropdown: [
-      { href: '/services/game-development', label: 'Game Development', icon: Gamepad2 },
-      { href: '/services/simulations', label: 'Simulations', icon: Cpu },
-      { href: '/services/ai-solutions', label: 'AI Solutions', icon: Bot },
-    ],
+    dropdown: services.map(service => ({
+        href: `/services/${service.slug}`,
+        label: service.title,
+        icon: service.icon
+    }))
   },
   { href: '/products', label: 'Products' },
   { href: '/about', label: 'About Us' },
@@ -40,7 +41,7 @@ const NavLink = ({ href, label, dropdown, closeSheet }: { href: string; label: s
     isActive && 'text-primary'
   );
 
-  const glowingIconHover = "hover:text-primary hover:drop-shadow-[0_0_5px_hsl(var(--primary))] transition-all duration-300";
+  const glowingIconHover = "group-hover:text-primary group-hover:drop-shadow-[0_0_5px_hsl(var(--primary))] transition-all duration-300";
 
   if (dropdown) {
     return (
@@ -53,9 +54,9 @@ const NavLink = ({ href, label, dropdown, closeSheet }: { href: string; label: s
         <DropdownMenuContent className="w-56">
           {dropdown.map((item) => (
             <DropdownMenuItem key={item.href} asChild>
-              <Link href={item.href} className="flex items-center gap-2">
+              <Link href={item.href} className="flex items-center gap-2 group">
                 <item.icon className={cn("h-4 w-4 text-muted-foreground", glowingIconHover)} />
-                {item.label}
+                <span className="group-hover:text-primary transition-colors">{item.label}</span>
               </Link>
             </DropdownMenuItem>
           ))}
@@ -128,7 +129,7 @@ export function Navbar() {
                        <div key={link.href} className="text-lg">
                         {link.dropdown ? (
                             <>
-                                <h3 className="text-muted-foreground mb-2">{link.label}</h3>
+                                <h3 className="font-semibold text-muted-foreground mb-2 px-2">{link.label}</h3>
                                 {link.dropdown.map(item => (
                                     <Link key={item.href} href={item.href} className="flex items-center gap-3 p-2 rounded-md hover:bg-accent" onClick={() => setIsMobileMenuOpen(false)}>
                                         <item.icon className="h-5 w-5 text-primary"/>
@@ -137,7 +138,7 @@ export function Navbar() {
                                 ))}
                             </>
                         ) : (
-                             <Link href={link.href} className="block p-2 rounded-md hover:bg-accent" onClick={() => setIsMobileMenuOpen(false)}>
+                             <Link href={link.href} className="block p-2 rounded-md hover:bg-accent font-medium" onClick={() => setIsMobileMenuOpen(false)}>
                                 {link.label}
                              </Link>
                         )}
