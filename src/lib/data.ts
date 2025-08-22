@@ -9,7 +9,7 @@ export const services: Service[] = [
     longDescription: 'From concept to launch, our team handles every aspect of game development. We specialize in creating captivating worlds, engaging gameplay mechanics, and stunning visuals that keep players coming back for more. We work with the latest engines like Unity and Unreal to deliver high-performance games on PC, console, and mobile.',
     icon: Gamepad2,
     image: 'https://placehold.co/1200x600.png',
-    dataAiHint: 'fantasy game landscape',
+    dataAiHint: 'game development studio',
     benefits: [
       { title: 'Cross-Platform', description: 'Reach a wider audience with games optimized for PC, console, and mobile devices.', icon: Lightbulb },
       { title: 'Engaging Mechanics', description: 'Design of innovative gameplay loops that are both fun and rewarding.', icon: Users },
@@ -28,7 +28,7 @@ export const services: Service[] = [
     longDescription: 'We develop high-fidelity simulations that provide realistic, interactive environments for training, analysis, and research. Our expertise spans across industries including aerospace, defense, and healthcare, delivering solutions that improve safety, reduce costs, and enhance learning outcomes.',
     icon: Cpu,
     image: 'https://placehold.co/1200x600.png',
-    dataAiHint: 'cockpit simulation',
+    dataAiHint: 'flight simulator cockpit',
     benefits: [
       { title: 'Realistic Environments', description: 'High-fidelity models and physics for immersive and accurate training.', icon: Lightbulb },
       { title: 'Cost-Effective Training', description: 'Reduce the need for expensive physical equipment and facilities.', icon: Users },
@@ -47,7 +47,7 @@ export const services: Service[] = [
     longDescription: 'We harness the power of artificial intelligence and machine learning to build custom solutions that drive efficiency, unlock insights, and create new opportunities. From intelligent NPCs in games to predictive analytics for business, our AI expertise is at the forefront of innovation.',
     icon: Bot,
     image: 'https://placehold.co/1200x600.png',
-    dataAiHint: 'ai robot character',
+    dataAiHint: 'ai robot illustration',
     benefits: [
         { title: 'Intelligent Automation', description: 'Automate repetitive tasks and streamline complex workflows.', icon: Lightbulb },
         { title: 'Data-Driven Insights', description: 'Leverage machine learning to uncover patterns and predict outcomes.', icon: Users },
@@ -62,12 +62,12 @@ export const services: Service[] = [
 ];
 
 export const products: Product[] = [
-    { name: 'Project Nebula', slug: 'project-nebula', description: 'An open-world space exploration RPG with a dynamic, player-driven economy.', image: 'https://placehold.co/600x400.png', dataAiHint: 'space ship flying' },
-    { name: 'SimuTrain VR', slug: 'simutrain-vr', description: 'A versatile VR platform for high-risk industrial and emergency response training.', image: 'https://placehold.co/600x400.png', dataAiHint: 'vr headset' },
-    { name: 'Cognito AI Engine', slug: 'cognito-ai-engine', description: 'A plug-and-play AI toolkit for creating intelligent, adaptive NPCs in Unity.', image: 'https://placehold.co/600x400.png', dataAiHint: 'game character' },
-    { name: 'Chrono Rift', slug: 'chrono-rift', description: 'A fast-paced, competitive multiplayer arena shooter with time-bending mechanics.', image: 'https://placehold.co/600x400.png', dataAiHint: 'sci-fi action scene' },
-    { name: 'MedSim Labs', slug: 'medsim-labs', description: 'A suite of realistic surgical simulation modules for medical students.', image: 'https://placehold.co/600x400.png', dataAiHint: 'medical simulator' },
-    { name: 'Echoes of Valor', slug: 'echoes-of-valor', description: 'A narrative-driven historical strategy game set in the ancient world.', image: 'https://placehold.co/600x400.png', dataAiHint: 'roman soldiers' },
+    { name: 'Project Nebula', slug: 'project-nebula', description: 'An open-world space exploration RPG with a dynamic, player-driven economy.', image: 'https://placehold.co/600x400.png', dataAiHint: 'space exploration game' },
+    { name: 'SimuTrain VR', slug: 'simutrain-vr', description: 'A versatile VR platform for high-risk industrial and emergency response training.', image: 'https://placehold.co/600x400.png', dataAiHint: 'vr training simulation' },
+    { name: 'Cognito AI Engine', slug: 'cognito-ai-engine', description: 'A plug-and-play AI toolkit for creating intelligent, adaptive NPCs in Unity.', image: 'https://placehold.co/600x400.png', dataAiHint: 'ai character design' },
+    { name: 'Chrono Rift', slug: 'chrono-rift', description: 'A fast-paced, competitive multiplayer arena shooter with time-bending mechanics.', image: 'https://placehold.co/600x400.png', dataAiHint: 'sci-fi action shooter' },
+    { name: 'MedSim Labs', slug: 'medsim-labs', description: 'A suite of realistic surgical simulation modules for medical students.', image: 'https://placehold.co/600x400.png', dataAiHint: 'medical simulation lab' },
+    { name: 'Echoes of Valor', slug: 'echoes-of-valor', description: 'A narrative-driven historical strategy game set in the ancient world.', image: 'https://placehold.co/600x400.png', dataAiHint: 'historical strategy game' },
 ];
 
 export const team: TeamMember[] = [
